@@ -86,4 +86,4 @@
 - `&&` не працює у Windows PowerShell 5.1: використовувати `;` або окремі команди;
 - технічні терміни для співбесіди: container vs VM, kernel, image, volume, port mapping, least privilege.
 
-**Наступний крок:** етап 1, сесія 2 («Проєкт і GitHub»): `dotnet new webapi --use-controllers`, перед першим push вирішити питання `questions-for-mom.md` і пошти в комітах.
+**Наступний крок:** етап 1, сесія 2 («Проєкт і GitHub»): `dotnet new webapi --use-controllers`, перед першим push вирішити питання файлу інтерв'ю і пошти в комітах.
