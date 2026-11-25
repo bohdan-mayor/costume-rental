@@ -7,6 +7,9 @@ obj/
 *.user
 .vs/
 
+# Local AI mentor rules (personal, not published)
+CLAUDE.md
+
 # Secrets
 appsettings.Development.json
 *.env
