@@ -106,6 +106,15 @@
 - [ ] Валідація вхідних даних, правильні HTTP-коди (200/201/400/404)
 - [ ] Перший unit-тест і GitHub Actions (build + test)
 
+**Сесії етапу 1** (кожна 1–2 години, у дужках «готово, коли»):
+1. **Середовище:** закомітити `docs/`; WSL 2 + Docker Desktop; SQL Server 2022 у Docker (пароль SA лише зі змінної середовища). *(`SELECT @@VERSION` відповідає)*
+2. **Проєкт і GitHub:** `src/CostumeRental.Api` + `tests/CostumeRental.Api.Tests` + solution; `dotnet new webapi --use-controllers` на .NET 10. Перед першим push вирішити: (а) `questions-for-mom.md` у публічному репо (спитати власницю / прибрати / знеособити); (б) пошта в комітах (додати студентську в GitHub або noreply). *(репозиторій на GitHub)*
+3. **Як влаштований `Program.cs`:** builder/app, DI, middleware pipeline, маршрутизація; Swagger UI (у .NET 10 немає з коробки); контролери vs minimal API. *(тестовий ендпоінт у Swagger, пояснюю кожен рядок)*
+4. **EF Core і міграція:** `Costume` + `DbContext`; рядок підключення в `user-secrets`; `HasPrecision`, `rowversion`, enum, фільтр `IsDeleted`, `SEQUENCE` для `Code`, унікальний індекс. *(міграція застосована, таблиця в базі)*
+5. **CRUD:** DTO замість сутності; GET (список, один), POST, PUT, DELETE (soft delete). *(усе працює в Swagger на справжній базі)*
+6. **Валідація і HTTP-коди:** `HeightFrom > 0`, `HeightFrom <= HeightTo`, `Price > 0`, `Deposit >= 0`; 200/201/400/404, ProblemDetails. *(кривий запит → 400, неіснуючий → 404)*
+7. **Тести і CI:** один змістовний xUnit-тест; GitHub Actions build + test; запис у журналі. *(зелений Actions)*
+
 ### Етап 2. Ядро бізнес-логіки (2 тижні)
 - [ ] `Customer`, `Reservation` (дати від–до, статус)
 - [ ] ⭐ Перевірка конфлікту дат: не можна двічі забронювати той самий екземпляр на дати, що перетинаються. Обов'язково unit-тести на граничні випадки і один інтеграційний тест.
