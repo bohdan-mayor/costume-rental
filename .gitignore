@@ -10,6 +10,9 @@ obj/
 # Local AI mentor rules (personal, not published)
 CLAUDE.md
 
+# Personal learning journal (not published going forward)
+docs/journal.md
+
 # Secrets
 appsettings.Development.json
 *.env
