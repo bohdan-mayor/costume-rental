@@ -1,0 +1,6 @@
+@CostumeRental.Api_HostAddress = http://localhost:5055
+
+GET {{CostumeRental.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
