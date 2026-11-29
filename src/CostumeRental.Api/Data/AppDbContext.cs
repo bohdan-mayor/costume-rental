@@ -21,6 +21,9 @@ public class AppDbContext : DbContext
             entity.Property(p => p.ServiceStatus).HasConversion<string>().HasMaxLength(20);
             entity.Property(p => p.Code).HasDefaultValueSql("NEXT VALUE FOR CostumeCodes");
             entity.HasIndex(p => p.Code).IsUnique();
+            entity.Property(p => p.Name).HasMaxLength(200);
+            entity.Property(p => p.ServiceNote).HasMaxLength(500);
+            entity.Property(p => p.PhotoUrl).HasMaxLength(500);
             entity.HasQueryFilter(p=> !p.IsDeleted);
         }
         );
