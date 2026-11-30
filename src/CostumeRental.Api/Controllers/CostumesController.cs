@@ -37,4 +37,31 @@ public class CostumesController : ControllerBase
         }).ToListAsync();
     }
 
+    [HttpGet("{id}")]
+    public async Task<ActionResult<CostumeDto>> GetCostume(int id)
+    {
+        var costume = await _context.Costumes.Where(c => c.Id == id)
+            .Select(c => new CostumeDto { 
+            Id = c.Id,
+            Code = c.Code,
+            Name = c.Name,
+            HeightFrom = c.HeightFrom,
+            HeightTo = c.HeightTo,
+            Price = c.Price,
+            Deposit = c.Deposit,
+            ServiceStatus = c.ServiceStatus,
+            ServiceNote = c.ServiceNote,
+            PhotoUrl = c.PhotoUrl,
+            LastReservedAt = c.LastReservedAt,
+            RowVersion = c.RowVersion})
+            .FirstOrDefaultAsync();
+
+        if (costume == null)
+        {
+            return NotFound();
+        }
+
+        return costume;
+    }
+
 }
