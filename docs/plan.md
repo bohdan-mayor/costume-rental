@@ -102,7 +102,7 @@
 - [x] Встановити .NET SDK, Docker Desktop, SQL Server у Docker, створити репозиторій на GitHub
 - [x] `dotnet new webapi`. Розібратися, що таке `Program.cs`, middleware, DI, контролер, маршрутизація
 - [x] EF Core + перша міграція: `Costume` (2026-11-29: `decimal(10,2)`, `rowversion`, enum текстом, query filter, `SEQUENCE` для `Code` + унікальний індекс)
-- [ ] REST CRUD для костюмів (GET/POST/PUT/DELETE), перевірити все в Swagger
+- [x] REST CRUD для костюмів (GET/POST/PUT/DELETE), перевірити все в Scalar (2026-12-01: DTO `CreateCostumeDto`/`UpdateCostumeDto`/`CostumeDto`; `POST` → 201, `GET {id}` → 404, `PUT` з перевіркою `RowVersion` → 409, `DELETE` = soft delete)
 - [ ] Валідація вхідних даних, правильні HTTP-коди (200/201/400/404)
 - [ ] Перший unit-тест і GitHub Actions (build + test)
 
