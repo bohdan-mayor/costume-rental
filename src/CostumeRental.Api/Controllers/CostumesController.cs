@@ -125,9 +125,16 @@ public class CostumesController : ControllerBase
         costume.ServiceStatus = dto.ServiceStatus;
         costume.ServiceNote = dto.ServiceNote;
         costume.PhotoUrl = dto.PhotoUrl;
-        costume.RowVersion = dto.RowVersion;
 
-        await _context.SaveChangesAsync();
+        _context.Entry(costume).Property(p => p.RowVersion).OriginalValue = dto.RowVersion;
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict();
+        }
 
         return NoContent();
     }
