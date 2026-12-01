@@ -18,6 +18,7 @@ public class CostumesController : ControllerBase
         _context = context;
     }
 
+
     [HttpGet(Name = "GetCostumes")]
     public async Task<List<CostumeDto>> GetCostumes()
     {
@@ -37,6 +38,7 @@ public class CostumesController : ControllerBase
             RowVersion = c.RowVersion
         }).ToListAsync();
     }
+
 
     [HttpGet("{id}")]
     public async Task<ActionResult<CostumeDto>> GetCostume(int id)
@@ -65,6 +67,7 @@ public class CostumesController : ControllerBase
         return costume;
     }
 
+
     [HttpPost]
     public async Task<ActionResult<CostumeDto>> CreateCostume(CreateCostumeDto dto)
     {
@@ -83,7 +86,7 @@ public class CostumesController : ControllerBase
         _context.Costumes.Add(costume);
 
         await _context.SaveChangesAsync();
-        
+
         var createdCostume = new CostumeDto
         {
             Id = costume.Id,
@@ -101,6 +104,32 @@ public class CostumesController : ControllerBase
         };
 
          return CreatedAtAction(nameof(GetCostume), new { id = costume.Id }, createdCostume);
+    }
+
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateCostume(int id, UpdateCostumeDto dto)
+    {
+        var costume = await _context.Costumes.FindAsync(id);
+
+        if (costume == null)
+        {
+            return NotFound();
+        }
+
+        costume.Name = dto.Name;
+        costume.HeightFrom = dto.HeightFrom;
+        costume.HeightTo = dto.HeightTo;
+        costume.Price = dto.Price;
+        costume.Deposit = dto.Deposit;
+        costume.ServiceStatus = dto.ServiceStatus;
+        costume.ServiceNote = dto.ServiceNote;
+        costume.PhotoUrl = dto.PhotoUrl;
+        costume.RowVersion = dto.RowVersion;
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
     }
 
 }
