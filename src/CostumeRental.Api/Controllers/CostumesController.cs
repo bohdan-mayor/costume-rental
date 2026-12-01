@@ -2,6 +2,7 @@ using CostumeRental.Api.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CostumeRental.Api.Dtos;
+using CostumeRental.Api.Models;
 
 namespace CostumeRental.Api.Controllers;
 
@@ -62,6 +63,44 @@ public class CostumesController : ControllerBase
         }
 
         return costume;
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<CostumeDto>> CreateCostume(CreateCostumeDto dto)
+    {
+        var costume = new Costume
+        {
+            Name = dto.Name,
+            HeightFrom = dto.HeightFrom,
+            HeightTo = dto.HeightTo,
+            Price = dto.Price,
+            Deposit = dto.Deposit,
+            ServiceStatus = dto.ServiceStatus,
+            ServiceNote = dto.ServiceNote,
+            PhotoUrl = dto.PhotoUrl
+        };
+
+        _context.Costumes.Add(costume);
+
+        await _context.SaveChangesAsync();
+        
+        var createdCostume = new CostumeDto
+        {
+            Id = costume.Id,
+            Code = costume.Code,
+            Name = costume.Name,
+            HeightFrom = costume.HeightFrom,
+            HeightTo = costume.HeightTo,
+            Price = costume.Price,
+            Deposit = costume.Deposit,
+            ServiceStatus = costume.ServiceStatus,
+            ServiceNote = costume.ServiceNote,
+            PhotoUrl = costume.PhotoUrl,
+            LastReservedAt = costume.LastReservedAt,
+            RowVersion = costume.RowVersion
+        };
+
+         return CreatedAtAction(nameof(GetCostume), new { id = costume.Id }, createdCostume);
     }
 
 }
