@@ -139,4 +139,22 @@ public class CostumesController : ControllerBase
         return NoContent();
     }
 
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteCostume(int id)
+    {
+        var costume = await _context.Costumes.FindAsync(id);
+
+        if (costume == null)
+        {
+            return NotFound();
+        }
+
+        costume.IsDeleted = true;
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
 }
