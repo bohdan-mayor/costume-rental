@@ -103,8 +103,8 @@
 - [x] `dotnet new webapi`. Розібратися, що таке `Program.cs`, middleware, DI, контролер, маршрутизація
 - [x] EF Core + перша міграція: `Costume` (2026-11-29: `decimal(10,2)`, `rowversion`, enum текстом, query filter, `SEQUENCE` для `Code` + унікальний індекс)
 - [x] REST CRUD для костюмів (GET/POST/PUT/DELETE), перевірити все в Scalar (2026-12-01: DTO `CreateCostumeDto`/`UpdateCostumeDto`/`CostumeDto`; `POST` → 201, `GET {id}` → 404, `PUT` з перевіркою `RowVersion` → 409, `DELETE` = soft delete)
-- [ ] Валідація вхідних даних, правильні HTTP-коди (200/201/400/404)
-- [ ] Перший unit-тест і GitHub Actions (build + test)
+- [x] Валідація вхідних даних, правильні HTTP-коди (200/201/400/404) (2026-12-08: data annotations + `IValidatableObject` для `HeightFrom <= HeightTo`, `ProducesResponseType`)
+- [x] Перший unit-тест і GitHub Actions (build + test) (2026-12-08: xUnit, 3 тести на валідацію висоти; зелений запуск CI)
 
 **Сесії етапу 1** (кожна 1–2 години, у дужках «готово, коли»):
 1. **Середовище:** закомітити `docs/`; WSL 2 + Docker Desktop; SQL Server 2022 у Docker (пароль SA лише зі змінної середовища). *(`SELECT @@VERSION` відповідає)*
@@ -124,6 +124,7 @@
 #### 🚀 Кінець етапу 2: перший деплой API (раніше, ніж Angular, щоб швидше мати живе посилання для резюме)
 - [ ] Azure: App Service F1 + Azure SQL free offer (auto-pause) + **Budget alert на 1 €**
 - [ ] Рядок підключення тільки через App Settings, а не в коді
+- [ ] У базі окремий користувач з мінімальними правами замість `sa` (least privilege): API не має бути суперкористувачем бази
 - [ ] GitHub Actions: деплой при push у `main` (до вже наявних build + test)
 - [ ] Swagger відкритий на живій адресі. ⚠️ **Тільки вигадані тестові дані**, бо входу ще немає: реальних клієнтів не завантажувати до етапу 4 (Identity).
 - [ ] README: що це, для кого, стек, як запустити локально, посилання на живий Swagger, схема архітектури
