@@ -20,6 +20,7 @@ public class CostumesController : ControllerBase
 
 
     [HttpGet(Name = "GetCostumes")]
+    [ProducesResponseType<List<CostumeDto>>(StatusCodes.Status200OK)]
     public async Task<List<CostumeDto>> GetCostumes()
     {
         return await _context.Costumes.Select(c => new CostumeDto
@@ -41,6 +42,8 @@ public class CostumesController : ControllerBase
 
 
     [HttpGet("{id}")]
+    [ProducesResponseType<CostumeDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CostumeDto>> GetCostume(int id)
     {
         var costume = await _context.Costumes.Where(c => c.Id == id)
@@ -69,6 +72,8 @@ public class CostumesController : ControllerBase
 
 
     [HttpPost]
+    [ProducesResponseType<CostumeDto>(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<CostumeDto>> CreateCostume(CreateCostumeDto dto)
     {
         var costume = new Costume
@@ -108,6 +113,10 @@ public class CostumesController : ControllerBase
 
 
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> UpdateCostume(int id, UpdateCostumeDto dto)
     {
         var costume = await _context.Costumes.FindAsync(id);
@@ -141,6 +150,8 @@ public class CostumesController : ControllerBase
 
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteCostume(int id)
     {
         var costume = await _context.Costumes.FindAsync(id);
