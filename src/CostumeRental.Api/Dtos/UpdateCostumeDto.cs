@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CostumeRental.Api.Dtos;
 
-public class UpdateCostumeDto
+public class UpdateCostumeDto : IValidatableObject
 {
     [Required]
     [MaxLength(200)]
@@ -40,4 +40,19 @@ public class UpdateCostumeDto
 
     [MinLength(1)]
     public byte[] RowVersion { get; set; } = [];
+
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        var errors = new List<ValidationResult>();
+
+        if (HeightFrom > HeightTo)
+        {
+            errors.Add(new ValidationResult(
+                "HeightTo must not be smaller than HeightFrom.",
+                [nameof(HeightFrom)]));
+        }
+
+        return errors;
+    }
 }
